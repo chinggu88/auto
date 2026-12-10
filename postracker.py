@@ -66,7 +66,8 @@ DEFAULT_SCALE = 8.0  # px/게임단위. 캘리브레이션 없을 때 몹 모니
 CLICK_DIST_MAX = 10  # 게임 거리. 이 이하의 살아 있는 몹만 시전한다.
 CLICK_COOLDOWN = 0.3  # 초. 시전 간격 (한 번에 가장 가까운 1마리만).
 CAST_SPELL = '턴언데드'  # 시전할 마법 이름. 스킬 창 로그(--spells)에 나오는 이름과 같아야 한다 (띄어쓰기는 무시).
-# 마법 대상 = 근위병 3종 + 칠흑의해골 3종 + 오만 9층 불멸의 몹 6종.
+# 마법 대상 = 근위병 3종 + 칠흑의해골 3종 + 오만 9층 불멸의 몹 6종 + 오만 4층 8종
+# + 오만 3층 죽음의 스파토이 + 기감층 파우스트의 악령.
 # 게임 화면 이름은 "칠흑의 해골 돌격병"처럼 띄어쓰기가 있고, 엔티티 테이블 이름도
 # 띄어쓰기가 있을 수 있어 양쪽 버전을 다 넣는다.
 EXTRA_TARGET_NAMES = [
@@ -87,7 +88,13 @@ OMAN4_TARGET_NAMES = [
     '죽음의구울', '죽음의크리쳐', '죽음의유령(블루)', '죽음의유령(레드)', '죽음의좀비',
     '죽음의해골근위병', '죽음의해골돌격병', '죽음의해골저격병',
 ]
-ALL_TARGET_NAMES = TARGET_NAMES + EXTRA_TARGET_NAMES + OMAN9_TARGET_NAMES + OMAN4_TARGET_NAMES
+# 오만 3층 몹 + 기감층 몹.
+MISC_TARGET_NAMES = [
+    '죽음의 스파토이', '죽음의스파토이',  # 오만 3층
+    '파우스트의 악령', '파우스트의악령',  # 기감층
+]
+ALL_TARGET_NAMES = (TARGET_NAMES + EXTRA_TARGET_NAMES + OMAN9_TARGET_NAMES
+                    + OMAN4_TARGET_NAMES + MISC_TARGET_NAMES)
 SCARECROW_SUBSTR = '허수아비'  # 허수아비 목록: 이름에 이 문자열이 든 엔티티.
 SC_CALIB_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                              'scarecrow_calib.json')
